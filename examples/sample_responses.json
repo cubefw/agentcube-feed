@@ -1,0 +1,22 @@
+{
+  "message": {
+    "v": 1,
+    "poll_ms": 5000,
+    "scene": {
+      "type": "message",
+      "lines": ["Hello", "from feed"],
+      "colors": ["#00ffff", "#ffffff"],
+      "bg": "#000000",
+      "size": 2
+    }
+  },
+  "commands_only": {
+    "v": 1,
+    "poll_ms": 2000,
+    "commands": [
+      { "type": "clear", "color": "#111111" },
+      { "type": "circle", "x": 120, "y": 100, "r": 40, "color": "#7c3aed", "fill": true },
+      { "type": "text", "x": 70, "y": 180, "text": "RAW", "size": 3, "color": "#ffffff" }
+    ]
+  }
+}
