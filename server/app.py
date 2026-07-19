@@ -72,7 +72,7 @@ class Handler(BaseHTTPRequestHandler):
                     "status": "ok",
                     "service": "agentcube-feed",
                     "feeds": list(FEEDS.keys()),
-                    "default": DEFAULT_FEED,
+                    "default": _active_default_feed,
                     "ts": int(time.time()),
                 },
             )
@@ -83,11 +83,11 @@ class Handler(BaseHTTPRequestHandler):
 
         # GET /v1/feed?feed=clock
         # GET /v1/feed/clock
-        feed_name = DEFAULT_FEED
+        feed_name = _active_default_feed
         if path == "/v1/feed":
-            feed_name = (qs.get("feed") or [DEFAULT_FEED])[0]
+            feed_name = (qs.get("feed") or [_active_default_feed])[0]
         elif path.startswith("/v1/feed/"):
-            feed_name = path[len("/v1/feed/") :].split("/")[0] or DEFAULT_FEED
+            feed_name = path[len("/v1/feed/") :].split("/")[0] or _active_default_feed
         else:
             return self._json(404, {"error": "not_found", "path": path})
 
