@@ -26,7 +26,9 @@ FEEDS = {
     "agent": agent_status.build,
 }
 
+# mutated only at process start via CLI
 DEFAULT_FEED = "demo"
+_active_default_feed = DEFAULT_FEED
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -121,14 +123,14 @@ def main():
     ap.add_argument("--default-feed", default=DEFAULT_FEED, choices=sorted(FEEDS.keys()))
     args = ap.parse_args()
 
-    global DEFAULT_FEED
-    DEFAULT_FEED = args.default_feed
+    global _active_default_feed
+    _active_default_feed = args.default_feed
 
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"agentcube-feed http://{args.host}:{args.port}/")
     print(f"  feed     http://127.0.0.1:{args.port}/v1/feed")
     print(f"  feeds    {', '.join(FEEDS)}")
-    print(f"  default  {DEFAULT_FEED}")
+    print(f"  default  {_active_default_feed}")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
